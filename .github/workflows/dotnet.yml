@@ -1,0 +1,20 @@
+﻿name: dotnet
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-test-format:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+      - run: dotnet restore
+      - run: dotnet build --configuration Release --no-restore
+      - run: dotnet run --configuration Release --project tests/Banking.Transactions.Tests/Banking.Transactions.Tests.csproj --no-build
+      - run: dotnet format --verify-no-changes --no-restore
+      - run: dotnet run --configuration Release --project src/Banking.ConsoleApp/Banking.ConsoleApp.csproj --no-build -- --demo

@@ -1,0 +1,21 @@
+﻿## Build artifacts
+bin/
+obj/
+
+## IDE and editor state
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## OS files
+.DS_Store
+Thumbs.db
+
+## Logs and coverage
+*.log
+TestResults/
+coverage/
