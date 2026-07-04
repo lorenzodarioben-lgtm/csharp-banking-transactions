@@ -1,4 +1,5 @@
-﻿using Banking.Transactions;
+﻿using System.Globalization;
+using Banking.Transactions;
 
 namespace Banking.ConsoleApp;
 
@@ -6,6 +7,8 @@ internal static class Program
 {
     private static int Main(string[] args)
     {
+        // Pin the culture so currency output is identical on any machine, regardless of the host locale.
+        CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("en-AU");
         RunDemo();
         return 0;
     }
